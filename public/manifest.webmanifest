@@ -1,0 +1,33 @@
+{
+  "name": "رفيق | تطبيقك الرفيق الأمثل",
+  "short_name": "رفيق",
+  "description": "مرافق شخصي ومهام ذكي — نظّم مهامك وتابع تقدّمك",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "dir": "rtl",
+  "lang": "ar",
+  "theme_color": "#0E4A8A",
+  "background_color": "#F7F9FC",
+  "icons": [
+    {
+      "src": "/rafeeq-logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/rafeeq-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/rafeeq-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

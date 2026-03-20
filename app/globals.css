@@ -3,7 +3,44 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  /* هوية رفيق — من الشعار */
+  --rafeeq-navy: #1E5C8D;
+  --rafeeq-cyan: #29B6F6;
+  --rafeeq-cyan-light: #4FC3F7;
+  --rafeeq-teal: #00BCD4;
+  --rafeeq-sky-light: #E3F2FD;
+  --rafeeq-orange: #FF9800;
+  --rafeeq-orange-light: #FFB74D;
+  /* نظام الأدوار: أزرق أساسي، برتقالي تحذير، أخضر نجاح */
+  --rafeeq-primary: #0E4A8A;
+  --rafeeq-primary-dark: #0c3d73;
+  --rafeeq-primary-soft: #EAF7FD;
+  --rafeeq-warning: #F59A23;
+  --rafeeq-warning-soft: #FFF1DF;
+  --rafeeq-success: #22C55E;
+  --rafeeq-success-soft: #D1FAE5;
+  --rafeeq-splash-bg: #F0F8FC;
+  --rafeeq-tagline: #1E5C8D;
+  --rafeeq-loading-text: #5C8DB8;
+  /* Typography — hierarchy ألوان النصوص */
+  --text-primary: #15314B;
+  --text-body: #374151;
+  --text-secondary: #6b7280;
+  --text-meta: #9ca3af;
+  --text-muted: #94A3B8;
 }
+
+/* نظام Typography موحد — Notion/Linear style
+   Page Title: 28px / 700 / 1.3
+   Section: 18px / 600 / 1.4
+   Card Title: 16px / 600 / 1.45
+   Body: 14px / 400 / 1.6
+   Secondary: 13px / 400 / 1.5
+   Meta: 12px / 400 / 1.4
+   Badge: 12px / 500 / 1
+   KPI: 24px / 700 / 1.1
+   KPI Label: 13px / 500 / 1.3
+*/
 
 @theme inline {
   --color-background: var(--background);
@@ -12,15 +49,538 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 body {
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-cairo), system-ui, sans-serif;
+  box-sizing: border-box;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+.dashboard-container {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+/* صفحة المهام — تقييد العرض من الجذر (لا horizontal scroll) */
+.tasks-page-root {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+/* شبكة بعمودين قابلة للانكماش — تمنع overflow من grid */
+.tasks-grid-cols-2 {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+/* تبويبات — تمرير أفقي مع إخفاء شريط التمرير (نظيف جدًا) */
+.tabs-scroll {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+}
+
+.tabs-scroll::-webkit-scrollbar {
+  display: none;
+  height: 0;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.35s ease-out both;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.18s ease-out both;
+}
+
+@keyframes navIconActive {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-nav-icon-active {
+  animation: navIconActive 180ms ease-out;
+}
+
+/* فتح المهمة: fade + slide */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-slide-in {
+  animation: fadeSlideIn 0.3s ease-out both;
+}
+
+/* إكمال مهمة: check animation */
+@keyframes checkPop {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-check-pop {
+  animation: checkPop 0.35s ease-out both;
+}
+
+/* feedback البطاقة عند الإكمال: نبضة خفيفة (الـ opacity يُطبّق على البطاقة عبر completedStyle) */
+@keyframes taskCompleted {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(0.98);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-task-completed {
+  animation: taskCompleted 0.4s ease-out both;
+}
+
+/* Bottom Sheet — انزلاق من الأسفل */
+@keyframes slideUpFromBottom {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up-bottom {
+  animation: slideUpFromBottom 0.25s ease-out both;
+}
+
+/* Bottom Sheet — إغلاق ناعم (انزلاق للأسفل + اختفاء) */
+@keyframes slideDownToBottom {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+.animate-slide-down-bottom {
+  animation: slideDownToBottom 0.2s ease-in forwards;
+}
+
+/* تنبيه بسيط — اهتزاز خفيف لحقل غير صالح */
+@keyframes shakeField {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-2px); }
+  80% { transform: translateX(2px); }
+}
+
+.animate-shake {
+  animation: shakeField 0.4s ease-in-out;
+}
+
+/* Toast — ظهور من الأسفل + fade in (مع الحفاظ على translate-x-1/2 للتمركز) */
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.animate-toast-in {
+  animation: toastIn 0.28s ease-out both;
+}
+
+/* شريط التنقل السفلي — مظهر Premium: ظل خفيف، مرفوع قليلًا، بدون overflow */
+.rafeeq-bottom-bar {
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 -4px 24px rgba(15, 23, 42, 0.08);
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* حقول إدخال رفيق — خلفية أوضح، بوردر أنظف، تركيز واضح */
+.rafeeq-input {
+  width: 100%;
+  height: 54px;
+  padding-inline: 16px;
+  padding-block: 0;
+  border-radius: 16px;
+  background: #F8FAFC;
+  border: 1px solid #DDE7F0;
+  color: #244A72;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.rafeeq-input::placeholder {
+  color: #A7B7C8;
+}
+
+.rafeeq-input:focus {
+  border-color: #4BB3C9;
+  box-shadow: 0 0 0 3px rgba(75, 179, 201, 0.14);
+  background: #FFFFFF;
+}
+
+/* حقل مع أيقونة — غلاف ومساحة للنص */
+.rafeeq-input-wrap {
+  position: relative;
+  display: block;
+}
+
+.rafeeq-input-wrap .rafeeq-input-icon {
+  position: absolute;
+  inset-inline-start: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  color: #A7B7C8;
+  opacity: 0.5;
+}
+
+.rafeeq-input-wrap .rafeeq-input-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.rafeeq-input-with-icon {
+  padding-inline-start: 44px !important;
+}
+
+/* زر إظهار/إخفاء كلمة المرور — داخل الحقل من جهة النهاية */
+.rafeeq-input-wrap .rafeeq-password-toggle {
+  position: absolute;
+  inset-inline-end: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: #A7B7C8;
+  opacity: 0.7;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.rafeeq-input-wrap .rafeeq-password-toggle:hover {
+  opacity: 1;
+  color: #7C93A8;
+}
+
+.rafeeq-input-with-toggle {
+  padding-inline-end: 44px !important;
+}
+
+/* داخل حقل الهاتف: أيقونة بجانب مدخل الرقم */
+.rafeeq-phone-input-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.rafeeq-phone-input-wrap .rafeeq-input-icon {
+  position: absolute;
+  inset-inline-start: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  color: #A7B7C8;
+  opacity: 0.5;
+}
+
+.rafeeq-phone-input-wrap .rafeeq-input-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.rafeeq-phone-input-wrap .rafeeq-phone-input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.rafeeq-phone-input.rafeeq-phone-input-with-icon {
+  padding-inline-start: 44px;
+}
+
+/* قائمة منسدلة بنفس أسلوب الحقول */
+.rafeeq-select {
+  height: 54px;
+  padding-inline: 16px;
+  padding-block: 0;
+  border-radius: 16px;
+  background: #F8FAFC;
+  border: 1px solid #DDE7F0;
+  color: #244A72;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  cursor: pointer;
+}
+
+.rafeeq-select:focus {
+  border-color: #4BB3C9;
+  box-shadow: 0 0 0 3px rgba(75, 179, 201, 0.14);
+  background: #FFFFFF;
+}
+
+/* حقل الهاتف الموحد — حاوية واحدة، كود دولة + فاصل + رقم */
+.rafeeq-phone-field {
+  display: flex;
+  align-items: center;
+  height: 54px;
+  border-radius: 16px;
+  background: #F8FAFC;
+  border: 1px solid #DDE7F0;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.rafeeq-phone-field:focus-within {
+  border-color: #4BB3C9;
+  box-shadow: 0 0 0 3px rgba(75, 179, 201, 0.14);
+  background: #FFFFFF;
+}
+
+.rafeeq-phone-country {
+  flex-shrink: 0;
+  min-width: 120px;
+  max-width: 160px;
+  height: 100%;
+  padding-inline: 14px 8px;
+  border: none;
+  background: transparent;
+  color: #244A72;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  outline: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23A7B7C8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left 8px center;
+  background-size: 12px;
+  padding-left: 26px;
+  padding-right: 12px;
+}
+
+[dir="rtl"] .rafeeq-phone-country {
+  background-position: right 8px center;
+  padding-left: 12px;
+  padding-right: 26px;
+}
+
+.rafeeq-phone-divider {
+  width: 1px;
+  height: 24px;
+  background: #E2E9F0;
+  flex-shrink: 0;
+  border: none;
+}
+
+.rafeeq-phone-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding-inline: 16px;
+  border: none;
+  background: transparent;
+  color: #244A72;
+  font-size: 1rem;
+  outline: none;
+}
+
+.rafeeq-phone-input::placeholder {
+  color: #A7B7C8;
+}
+
+/* زر الدخول بالبصمة */
+.rafeeq-biometric-btn {
+  width: 100%;
+  height: 52px;
+  border-radius: 16px;
+  border: 2px solid #4FAED4;
+  background: white;
+  color: #1E5C8D;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.rafeeq-biometric-btn:hover,
+.rafeeq-biometric-btn:active {
+  background: #F3FAFC;
+}
+
+.rafeeq-biometric-btn:active {
+  transform: scale(0.98);
+}
+
+/* عناوين ونصوص الصفحات */
+.rafeeq-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #244A72;
+}
+
+.rafeeq-subtitle {
+  font-size: 14px;
+  color: #7C93A8;
+}
+
+/* تسميات الحقول — أصغر، أوضح وزنًا، أقرب للحقل */
+.rafeeq-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #244A72;
+  margin-bottom: 8px;
+}
+
+/* رسالة خطأ التحقق — قصيرة، أحمر هادئ، تحت الحقل */
+.rafeeq-field-error {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #C45C5C;
+  transition: opacity 0.2s ease;
+}
+
+/* حقل به خطأ — حدود أحمر هادئ */
+.rafeeq-input.rafeeq-input-invalid,
+.rafeeq-phone-field.rafeeq-input-invalid {
+  border-color: #D4A0A0 !important;
+  box-shadow: 0 0 0 1px rgba(196, 92, 92, 0.12);
+}
+
+.rafeeq-input.rafeeq-input-invalid:focus,
+.rafeeq-phone-field.rafeeq-input-invalid:focus-within {
+  border-color: #C45C5C !important;
+  box-shadow: 0 0 0 3px rgba(196, 92, 92, 0.1) !important;
+}
+
+/* حقل صالح — حدود أخضر خفيف */
+.rafeeq-input.rafeeq-input-valid,
+.rafeeq-phone-field.rafeeq-input-valid {
+  border-color: #7BB88E !important;
+}
+
+.rafeeq-input.rafeeq-input-valid:focus,
+.rafeeq-phone-field.rafeeq-input-valid:focus-within {
+  border-color: #4BB3C9 !important;
+  box-shadow: 0 0 0 3px rgba(75, 179, 201, 0.14) !important;
+}
+
+/* قطعة الرابط (لديك حساب؟ / ليس لديك حساب؟) */
+.rafeeq-auth-link {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 14px;
+  color: #7C93A8;
+}
+
+.rafeeq-auth-link a {
+  color: #F39A1F;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: opacity 0.2s ease;
+}
+
+.rafeeq-auth-link a:hover {
+  opacity: 0.9;
 }
